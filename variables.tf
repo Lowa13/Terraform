@@ -44,3 +44,28 @@ variable "internal_port" {
   type        = number
   default     = 80
 }
+
+variable "html_page" {
+  description = "Page web par défaut"
+  type = string
+  default = <<-EOF
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+      <meta charset="UTF-8">
+      <title>Info Conteneur</title>
+      <style>
+        body { font-family: sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; }
+        .card { padding: 2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; }
+        code { font-size: 1.5rem; color: #0066cc; }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <h1>Hostname du conteneur</h1>
+        <code>__HOSTNAME__</code>
+      </div>
+    </body>
+    </html>
+  EOF
+}

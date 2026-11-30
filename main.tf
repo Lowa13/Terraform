@@ -14,4 +14,9 @@ resource "docker_container" "this" {
     internal = var.internal_port
     external = var.start_port + count.index
   }
+
+  upload {
+    file    = "/usr/share/nginx/html/index.html"
+    content = var.html_page
+  }
 }
