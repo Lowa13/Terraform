@@ -19,7 +19,7 @@ variable "privileged" {
 variable "container_count" {
   description = "Number of containers to spawn"
   type        = number
-  default     = 1
+  default     = 3
 
   validation {
     condition     = var.container_count >= 1

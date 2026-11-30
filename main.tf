@@ -17,6 +17,6 @@ resource "docker_container" "this" {
 
   upload {
     file    = "/usr/share/nginx/html/index.html"
-    content = var.html_page
+    content = replace(var.html_page, "__HOSTNAME__", "${var.container_name_prefix}-${count.index + 1}")
   }
 }
