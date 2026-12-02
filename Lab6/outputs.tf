@@ -1,10 +1,10 @@
 output "public_subnet_id" {
-  description = "ID du sous-réseau public en eu-west-3a (pour le Bastion de Student B)"
+  description = "ID du sous-réseau public en eu-west-3a"
   value       = aws_subnet.public_a.id
 }
 
 output "public_subnet_name" {
-  description = "Tag Name du sous-réseau public (pour datasource côté Student B)"
+  description = "Tag Name du sous-réseau public"
   value       = aws_subnet.public_a.tags["Name"]
 }
 
